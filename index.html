@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hercule Molly — Practical Weather Tools & Woodcraft</title>
+  <meta name="description" content="WashDry, MyWeather and WhereGo — mobile weather tools for hanging washing, multi-place planning and knowing the sky around you. Plus Quality Woodcraft. Made by Hercule Molly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e7e5e4;
+      --washdry: #dc2626;
+      --myweather: #d97706;
+      --wherego: #0d9488;
+      --wood: #92400e;
+      --radius: 16px;
+      --shadow: 0 4px 24px -4px rgb(0 0 0 / 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgb(247 244 239 / 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .logo img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    nav {
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    nav a:hover { background: var(--accent-soft); color: var(--ink); }
+    nav a.coffee-link {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 2rem;
+      text-align: center;
+    }
+    .hero-icons {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-icons img {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      box-shadow: var(--shadow);
+      background: white;
+      object-fit: cover;
+    }
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2rem, 4.8vw, 2.9rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .hero p.lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 34rem;
+      margin: 0 auto 1.5rem;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 0.7rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--ink);
+      color: white;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+    }
+    .btn-primary:hover { box-shadow: 0 4px 14px rgb(0 0 0 / 0.2); }
+    .btn-ghost {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    /* Section common */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+    .section-intro {
+      color: var(--muted);
+      max-width: 36rem;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Cards grid – four equal */
+    .cards {
+      display: grid;
+      gap: 1.35rem;
+    }
+    @media (min-width: 900px) {
+      .cards { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 600px) and (max-width: 899px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.12);
+    }
+    .card-header {
+      padding: 1.35rem 1.35rem 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+    .card-header img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      object-fit: cover;
+      background: #fafaf9;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.15rem;
+    }
+    .card-tagline {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .card-body {
+      padding: 0 1.35rem 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-body ul {
+      list-style: none;
+      margin: 0.9rem 0 1.25rem;
+      flex: 1;
+    }
+    .card-body li {
+      position: relative;
+      padding-left: 1.05rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .card-body li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.45;
+    }
+    .card.washdry .card-body li::before { background: var(--washdry); opacity: 0.85; }
+    .card.myweather .card-body li::before { background: var(--myweather); opacity: 0.85; }
+    .card.wherego .card-body li::before { background: var(--wherego); opacity: 0.85; }
+    .card.woodcraft .card-body li::before { background: var(--wood); opacity: 0.85; }
+
+    .card-actions {
+      margin-top: auto;
+    }
+    .card-actions .btn {
+      font-size: 0.875rem;
+      padding: 0.55rem 1.1rem;
+      width: 100%;
+      justify-content: center;
+    }
+    .btn-app {
+      background: var(--ink);
+      color: white;
+    }
+
+    /* Screenshot placeholders */
+    .shot-placeholders {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .shot {
+      aspect-ratio: 9/16;
+      background: #f5f5f4;
+      border: 1px dashed #d6d3d1;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: #a8a29e;
+      text-align: center;
+      padding: 0.3rem;
+      line-height: 1.2;
+    }
+
+    /* Tip box */
+    .tip {
+      margin-top: 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    .tip strong {
+      color: var(--ink);
+    }
+
+    /* Together */
+    .together {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+    .together-grid {
+      display: grid;
+      gap: 1.1rem;
+      margin-top: 1.1rem;
+    }
+    @media (min-width: 700px) {
+      .together-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .together-item {
+      text-align: center;
+      padding: 0.5rem;
+    }
+    .together-item img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      margin-bottom: 0.5rem;
+    }
+    .together-item h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .together-item p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Footer – coffee on the left, matching the apps */
+    footer {
+      max-width: 1120px;
+      margin: 2rem auto 0;
+      padding: 1.5rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-left a {
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .footer-left a.coffee {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .footer-right {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    .footer-right a:hover {
+      color: var(--ink);
+    }
+    .footer-note {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 520px) {
+      .hero-icons img { width: 64px; height: 64px; }
+      nav a:not(.coffee-link) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <img src="icons/wherego.png" alt="Hercule Molly" />
+        <span>Hercule Molly</span>
+      </a>
+      <nav>
+        <a href="#tools">Tools</a>
+        <a href="#together">Together</a>
+        <a href="https://buymeacoffee.com/herculemolly" class="coffee-link" target="_blank" rel="noopener">Coffee</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-icons">
+        <img src="icons/washdry.png" alt="WashDry" title="WashDry" />
+        <img src="icons/myweather-sun.png" alt="MyWeather" title="MyWeather" />
+        <img src="icons/wherego.png" alt="WhereGo" title="WhereGo" />
+        <img src="icons/cycle.png" alt="Woodcraft" title="Woodcraft" />
+      </div>
+      <h1>Practical tools for weather<br>&amp; quality woodcraft</h1>
+      <p class="lead">
+        Three mobile-first weather apps for hanging washing, multi-place planning and reading the sky around you — plus the woodcraft shop.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tools">See the tools</a>
+      </div>
+    </div>
+
+    <!-- Four equal cards -->
+    <section id="tools">
+      <div class="section-label">From Hercule Molly</div>
+      <h2>Weather tools &amp; woodcraft</h2>
+      <p class="section-intro">
+        All the weather apps are optimised for phone use. Open them, add to your Home Screen for the proper icons, and use them whenever the sky matters.
+      </p>
+
+      <div class="cards">
+
+        <!-- WashDry -->
+        <article class="card washdry">
+          <div class="card-header">
+            <img src="icons/washdry.png" alt="WashDry" />
+            <div>
+              <h3>WashDry</h3>
+              <p class="card-tagline">Best hours to hang the washing outdoors</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- Screenshot placeholders: 1 Simple + 2 Full -->
+            <div class="shot-placeholders">
+              <div class="shot">Simple<br>mode</div>
+              <div class="shot">Full<br>info 1</div>
+              <div class="shot">Full<br>info 2</div>
+            </div>
+            <ul>
+              <li>Colour-coded drying windows for today &amp; tomorrow</li>
+              <li>Fabric-aware: light, medium or heavy loads</li>
+              <li>Rain risk, humidity, wind &amp; sunshine combined</li>
+              <li>Yard adjustment &amp; simple mode</li>
+              <li>Saved places with their own sun/wind settings</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-app" href="https://herculemolly.github.io/dry/" target="_blank" rel="noopener">Open WashDry</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- MyWeather -->
+        <article class="card myweather">
+          <div class="card-header">
+            <img src="icons/myweather-sun.png" alt="MyWeather" />
+            <div>
+              <h3>MyWeather</h3>
+              <p class="card-tagline">Multi-place graphs, warnings &amp; planning</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="shot-placeholders">
+              <div class="shot">Simple<br>mode</div>
+              <div class="shot">Full<br>info 1</div>
+              <div class="shot">Full<br>info 2</div>
+            </div>
+            <ul>
+              <li><strong>Dual / multi-location</strong> side-by-side</li>
+              <li>Detailed hourly graphs (temp, rain, wind, UV…)</li>
+              <li>Custom warning rules you control</li>
+              <li>Saved pairings &amp; “Me &amp; Them” comparisons</li>
+              <li>Transfer settings between devices</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-app" href="https://herculemolly.github.io/MyWeather2/" target="_blank" rel="noopener">Open MyWeather</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- WhereGo -->
+        <article class="card wherego">
+          <div class="card-header">
+            <img src="icons/wherego.png" alt="WhereGo" />
+            <div>
+              <h3>WhereGo</h3>
+              <p class="card-tagline">Weather around you — every direction &amp; distance</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="shot-placeholders">
+              <div class="shot">Simple<br>mode</div>
+              <div class="shot">Full<br>info 1</div>
+              <div class="shot">Full<br>info 2</div>
+            </div>
+            <ul>
+              <li>Circular view of conditions out to 50+ miles</li>
+              <li>Rain, wind, temperature by direction</li>
+              <li>Towns, National Trust sites &amp; custom lists</li>
+              <li>Corner forecasts &amp; radar-style summary</li>
+              <li>Built for “which way should I go?” decisions</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-app" href="https://herculemolly.github.io/WhereGo/" target="_blank" rel="noopener">Open WhereGo</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Woodcraft -->
+        <article class="card woodcraft">
+          <div class="card-header">
+            <img src="icons/cycle.png" alt="Woodcraft" />
+            <div>
+              <h3>Woodcraft</h3>
+              <p class="card-tagline">Hercule Molly Quality Woodcraft</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="shot-placeholders">
+              <div class="shot">Shop<br>view</div>
+              <div class="shot">Product<br>1</div>
+              <div class="shot">Product<br>2</div>
+            </div>
+            <ul>
+              <li>Quality woodcraft made by the same person</li>
+              <li>Current shop live while the new site is built</li>
+              <li>Same practical, careful approach as the apps</li>
+              <li>New Cloudflare site coming</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-app" href="https://www.herculemolly.co.uk" target="_blank" rel="noopener">Visit the shop</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Home Screen tip -->
+      <div class="tip">
+        <span style="font-size:1.3rem; line-height:1;">📱</span>
+        <div>
+          <strong>Add to Home Screen</strong> for the proper wooden-cat icons and a full-screen feel.<br>
+          Open any app → use your browser’s Share or menu → “Add to Home Screen”.
+        </div>
+      </div>
+    </section>
+
+    <!-- Together -->
+    <section id="together">
+      <div class="section-label">How the weather tools fit</div>
+      <h2>Different questions, same weather</h2>
+      <p class="section-intro">
+        Each app answers a different everyday outdoor question. They share the same practical spirit.
+      </p>
+
+      <div class="together">
+        <div class="together-grid">
+          <div class="together-item">
+            <img src="icons/washdry.png" alt="" />
+            <h4>WashDry</h4>
+            <p>“When is the best window to hang this load?”</p>
+          </div>
+          <div class="together-item">
+            <img src="icons/myweather-sun.png" alt="" />
+            <h4>MyWeather</h4>
+            <p>“What does the day look like at home <em>and</em> elsewhere?”</p>
+          </div>
+          <div class="together-item">
+            <img src="icons/wherego.png" alt="" />
+            <h4>WhereGo</h4>
+            <p>“Which direction is drier / calmer / better right now?”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: coffee on the left, matching the apps -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <a href="https://buymeacoffee.com/herculemolly" class="coffee" target="_blank" rel="noopener">Buy me a coffee</a>
+        <span style="opacity:0.5;">·</span>
+        <span>Made by Hercule Molly</span>
+      </div>
+      <div class="footer-right">
+        <a href="https://herculemolly.github.io/dry/" target="_blank" rel="noopener">WashDry</a>
+        <a href="https://herculemolly.github.io/MyWeather2/" target="_blank" rel="noopener">MyWeather</a>
+        <a href="https://herculemolly.github.io/WhereGo/" target="_blank" rel="noopener">WhereGo</a>
+        <a href="https://www.herculemolly.co.uk" target="_blank" rel="noopener">Woodcraft</a>
+      </div>
+    </div>
+    <p class="footer-note">
+      Mobile-first · Settings stay on your device · Landing page base design
+    </p>
+  </footer>
+
+</body>
+</html>
