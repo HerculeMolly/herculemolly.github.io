@@ -148,11 +148,6 @@
       box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
     }
     .btn-primary:hover { box-shadow: 0 4px 14px rgb(0 0 0 / 0.2); }
-    .btn-ghost {
-      background: white;
-      border: 1px solid var(--border);
-      color: var(--ink);
-    }
 
     /* Section common */
     section {
@@ -280,26 +275,21 @@
       color: white;
     }
 
-    /* Screenshot placeholders */
-    .shot-placeholders {
+    /* Screenshots */
+    .shots {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.4rem;
       margin-bottom: 1rem;
     }
-    .shot {
+    .shots img {
+      width: 100%;
       aspect-ratio: 9/16;
-      background: #f5f5f4;
-      border: 1px dashed #d6d3d1;
+      object-fit: cover;
+      object-position: top;
       border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.65rem;
-      color: #a8a29e;
-      text-align: center;
-      padding: 0.3rem;
-      line-height: 1.2;
+      border: 1px solid var(--border);
+      background: #f5f5f4;
     }
 
     /* Tip box */
@@ -343,6 +333,7 @@
       height: 48px;
       border-radius: 50%;
       margin-bottom: 0.5rem;
+      object-fit: cover;
     }
     .together-item h4 {
       font-size: 0.9rem;
@@ -354,7 +345,7 @@
       color: var(--muted);
     }
 
-    /* Footer – coffee on the left, matching the apps */
+    /* Footer – coffee on the left */
     footer {
       max-width: 1120px;
       margin: 2rem auto 0;
@@ -410,7 +401,7 @@
   <header>
     <div class="header-inner">
       <a href="#" class="logo">
-        <img src="icons/wherego.png" alt="Hercule Molly" />
+        <img src="logos/logo_radar_sq.png" alt="Hercule Molly" />
         <span>Hercule Molly</span>
       </a>
       <nav>
@@ -425,10 +416,10 @@
     <!-- Hero -->
     <div class="hero">
       <div class="hero-icons">
-        <img src="icons/washdry.png" alt="WashDry" title="WashDry" />
-        <img src="icons/myweather-sun.png" alt="MyWeather" title="MyWeather" />
-        <img src="icons/wherego.png" alt="WhereGo" title="WhereGo" />
-        <img src="icons/cycle.png" alt="Woodcraft" title="Woodcraft" />
+        <img src="logos/logo_pegs_sq.png" alt="WashDry" title="WashDry" />
+        <img src="logos/logo_summer_sq.png" alt="MyWeather" title="MyWeather" />
+        <img src="logos/logo_radar_sq.png" alt="WhereGo" title="WhereGo" />
+        <img src="logos/logo_recycle_sq.png" alt="Woodcraft" title="Woodcraft" />
       </div>
       <h1>Practical tools for weather<br>&amp; quality woodcraft</h1>
       <p class="lead">
@@ -452,18 +443,17 @@
         <!-- WashDry -->
         <article class="card washdry">
           <div class="card-header">
-            <img src="icons/washdry.png" alt="WashDry" />
+            <img src="logos/logo_pegs_sq.png" alt="WashDry" />
             <div>
               <h3>WashDry</h3>
               <p class="card-tagline">Best hours to hang the washing outdoors</p>
             </div>
           </div>
           <div class="card-body">
-            <!-- Screenshot placeholders: 1 Simple + 2 Full -->
-            <div class="shot-placeholders">
-              <div class="shot">Simple<br>mode</div>
-              <div class="shot">Full<br>info 1</div>
-              <div class="shot">Full<br>info 2</div>
+            <div class="shots">
+              <img src="screenshots/WashDry_simple.png" alt="WashDry simple mode" loading="lazy" />
+              <img src="screenshots/WashDry_main1.png" alt="WashDry full information" loading="lazy" />
+              <img src="screenshots/WashDry_main2.png" alt="WashDry full information" loading="lazy" />
             </div>
             <ul>
               <li>Colour-coded drying windows for today &amp; tomorrow</li>
@@ -481,17 +471,17 @@
         <!-- MyWeather -->
         <article class="card myweather">
           <div class="card-header">
-            <img src="icons/myweather-sun.png" alt="MyWeather" />
+            <img src="logos/logo_summer_sq.png" alt="MyWeather" />
             <div>
               <h3>MyWeather</h3>
               <p class="card-tagline">Multi-place graphs, warnings &amp; planning</p>
             </div>
           </div>
           <div class="card-body">
-            <div class="shot-placeholders">
-              <div class="shot">Simple<br>mode</div>
-              <div class="shot">Full<br>info 1</div>
-              <div class="shot">Full<br>info 2</div>
+            <div class="shots">
+              <img src="screenshots/MyWeather_simple.png" alt="MyWeather simple mode" loading="lazy" />
+              <img src="screenshots/MyWeather_main1.png" alt="MyWeather full information" loading="lazy" />
+              <img src="screenshots/MyWeather_main2.png" alt="MyWeather full information" loading="lazy" />
             </div>
             <ul>
               <li><strong>Dual / multi-location</strong> side-by-side</li>
@@ -509,17 +499,17 @@
         <!-- WhereGo -->
         <article class="card wherego">
           <div class="card-header">
-            <img src="icons/wherego.png" alt="WhereGo" />
+            <img src="logos/logo_radar_sq.png" alt="WhereGo" />
             <div>
               <h3>WhereGo</h3>
               <p class="card-tagline">Weather around you — every direction &amp; distance</p>
             </div>
           </div>
           <div class="card-body">
-            <div class="shot-placeholders">
-              <div class="shot">Simple<br>mode</div>
-              <div class="shot">Full<br>info 1</div>
-              <div class="shot">Full<br>info 2</div>
+            <div class="shots">
+              <img src="screenshots/WhereGo_simple.png" alt="WhereGo simple mode" loading="lazy" />
+              <img src="screenshots/WhereGo_main1.png" alt="WhereGo full information" loading="lazy" />
+              <img src="screenshots/WhereGo_main2.png" alt="WhereGo full information" loading="lazy" />
             </div>
             <ul>
               <li>Circular view of conditions out to 50+ miles</li>
@@ -537,17 +527,17 @@
         <!-- Woodcraft -->
         <article class="card woodcraft">
           <div class="card-header">
-            <img src="icons/cycle.png" alt="Woodcraft" />
+            <img src="logos/logo_recycle_sq.png" alt="Woodcraft" />
             <div>
               <h3>Woodcraft</h3>
               <p class="card-tagline">Hercule Molly Quality Woodcraft</p>
             </div>
           </div>
           <div class="card-body">
-            <div class="shot-placeholders">
-              <div class="shot">Shop<br>view</div>
-              <div class="shot">Product<br>1</div>
-              <div class="shot">Product<br>2</div>
+            <div class="shots">
+              <img src="screenshots/ZipPullsBogOak.PNG" alt="Zip pulls in bog oak" loading="lazy" />
+              <img src="screenshots/RingBoxes.PNG" alt="Ring boxes" loading="lazy" />
+              <img src="screenshots/Wanted.PNG" alt="Wanted woodcraft" loading="lazy" />
             </div>
             <ul>
               <li>Quality woodcraft made by the same person</li>
@@ -584,17 +574,17 @@
       <div class="together">
         <div class="together-grid">
           <div class="together-item">
-            <img src="icons/washdry.png" alt="" />
+            <img src="logos/logo_pegs_sq.png" alt="" />
             <h4>WashDry</h4>
             <p>“When is the best window to hang this load?”</p>
           </div>
           <div class="together-item">
-            <img src="icons/myweather-sun.png" alt="" />
+            <img src="logos/logo_summer_sq.png" alt="" />
             <h4>MyWeather</h4>
             <p>“What does the day look like at home <em>and</em> elsewhere?”</p>
           </div>
           <div class="together-item">
-            <img src="icons/wherego.png" alt="" />
+            <img src="logos/logo_radar_sq.png" alt="" />
             <h4>WhereGo</h4>
             <p>“Which direction is drier / calmer / better right now?”</p>
           </div>
@@ -603,7 +593,7 @@
     </section>
   </main>
 
-  <!-- Footer: coffee on the left, matching the apps -->
+  <!-- Footer: coffee on the left -->
   <footer>
     <div class="footer-inner">
       <div class="footer-left">
@@ -619,7 +609,7 @@
       </div>
     </div>
     <p class="footer-note">
-      Mobile-first · Settings stay on your device · Landing page base design
+      Mobile-first · Settings stay on your device
     </p>
   </footer>
 
