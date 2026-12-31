@@ -37,7 +37,6 @@
 
     a { color: inherit; text-decoration: none; }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -89,7 +88,6 @@
       font-weight: 600;
     }
 
-    /* Hero */
     .hero {
       max-width: 1120px;
       margin: 0 auto;
@@ -122,7 +120,7 @@
     .hero p.lead {
       font-size: 1.1rem;
       color: var(--muted);
-      max-width: 34rem;
+      max-width: 36rem;
       margin: 0 auto 1.5rem;
     }
     .hero-cta {
@@ -149,7 +147,6 @@
     }
     .btn-primary:hover { box-shadow: 0 4px 14px rgb(0 0 0 / 0.2); }
 
-    /* Section common */
     section {
       max-width: 1120px;
       margin: 0 auto;
@@ -176,7 +173,6 @@
       margin-bottom: 1.75rem;
     }
 
-    /* Cards grid – four equal */
     .cards {
       display: grid;
       gap: 1.35rem;
@@ -261,9 +257,7 @@
     .card.wherego .card-body li::before { background: var(--wherego); opacity: 0.85; }
     .card.woodcraft .card-body li::before { background: var(--wood); opacity: 0.85; }
 
-    .card-actions {
-      margin-top: auto;
-    }
+    .card-actions { margin-top: auto; }
     .card-actions .btn {
       font-size: 0.875rem;
       padding: 0.55rem 1.1rem;
@@ -275,7 +269,21 @@
       color: white;
     }
 
-    /* Screenshots */
+    /* Illustration above screenshots */
+    .illustration {
+      margin-bottom: 0.75rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .illustration img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      object-position: center;
+    }
+
     .shots {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -284,7 +292,7 @@
     }
     .shots img {
       width: 100%;
-      aspect-ratio: 9/16;
+      aspect-ratio: 9/19;
       object-fit: cover;
       object-position: top;
       border-radius: 8px;
@@ -292,7 +300,6 @@
       background: #f5f5f4;
     }
 
-    /* Tip box */
     .tip {
       margin-top: 1.75rem;
       background: var(--surface);
@@ -305,11 +312,8 @@
       gap: 0.75rem;
       align-items: flex-start;
     }
-    .tip strong {
-      color: var(--ink);
-    }
+    .tip strong { color: var(--ink); }
 
-    /* Together */
     .together {
       background: var(--surface);
       border-radius: var(--radius);
@@ -345,7 +349,6 @@
       color: var(--muted);
     }
 
-    /* Footer – coffee on the left */
     footer {
       max-width: 1120px;
       margin: 2rem auto 0;
@@ -381,9 +384,7 @@
       flex-wrap: wrap;
       font-size: 0.85rem;
     }
-    .footer-right a:hover {
-      color: var(--ink);
-    }
+    .footer-right a:hover { color: var(--ink); }
     .footer-note {
       margin-top: 1rem;
       font-size: 0.8rem;
@@ -401,7 +402,7 @@
   <header>
     <div class="header-inner">
       <a href="#" class="logo">
-        <img src="logos/logo_radar_sq.png" alt="Hercule Molly" />
+        <img src="logos/logo_recycle_sq.png" alt="Hercule Molly" />
         <span>Hercule Molly</span>
       </a>
       <nav>
@@ -413,7 +414,6 @@
   </header>
 
   <main>
-    <!-- Hero -->
     <div class="hero">
       <div class="hero-icons">
         <img src="logos/logo_pegs_sq.png" alt="WashDry" title="WashDry" />
@@ -421,21 +421,20 @@
         <img src="logos/logo_radar_sq.png" alt="WhereGo" title="WhereGo" />
         <img src="logos/logo_recycle_sq.png" alt="Woodcraft" title="Woodcraft" />
       </div>
-      <h1>Practical tools for weather<br>&amp; quality woodcraft</h1>
+      <h1>Practical tools for weather<br>&amp; woodcraft gifts</h1>
       <p class="lead">
-        Three mobile-first weather apps for hanging washing, multi-place planning and reading the sky around you — plus the woodcraft shop.
+        Three mobile-first weather apps for hanging washing, multi-location planning &amp; directional warnings — plus the woodcraft shop.
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#tools">See the tools</a>
       </div>
     </div>
 
-    <!-- Four equal cards -->
     <section id="tools">
-      <div class="section-label">From Hercule Molly</div>
+      <div class="section-label">from Hercule Molly</div>
       <h2>Weather tools &amp; woodcraft</h2>
       <p class="section-intro">
-        All the weather apps are optimised for phone use. Open them, add to your Home Screen for the proper icons, and use them whenever the sky matters.
+        All the weather apps are optimised for phone use. Open, then add to Home Screen to save your settings &amp; proper icons.
       </p>
 
       <div class="cards">
@@ -446,20 +445,24 @@
             <img src="logos/logo_pegs_sq.png" alt="WashDry" />
             <div>
               <h3>WashDry</h3>
-              <p class="card-tagline">Best hours to hang the washing outdoors</p>
+              <p class="card-tagline">Best hours to hang washing outdoors</p>
             </div>
           </div>
           <div class="card-body">
+            <div class="illustration">
+              <img src="illustrations/washdry_physics.png" alt="Drying physics — sunshine, wind, humidity and temperature" loading="lazy" />
+            </div>
             <div class="shots">
               <img src="screenshots/WashDry_simple.PNG" alt="WashDry simple mode" loading="lazy" />
               <img src="screenshots/WashDry_main1.PNG" alt="WashDry full information" loading="lazy" />
               <img src="screenshots/WashDry_main2.PNG" alt="WashDry full information" loading="lazy" />
             </div>
             <ul>
+              <li>Simple &amp; Full-info screens</li>
               <li>Colour-coded drying windows for today &amp; tomorrow</li>
               <li>Fabric-aware: light, medium or heavy loads</li>
-              <li>Rain risk, humidity, wind &amp; sunshine combined</li>
-              <li>Yard adjustment &amp; simple mode</li>
+              <li>Rain risk, humidity, wind &amp; sunshine combined, using physics &amp; calibration</li>
+              <li>Your yard adjustment</li>
               <li>Saved places with their own sun/wind settings</li>
             </ul>
             <div class="card-actions">
@@ -474,19 +477,23 @@
             <img src="logos/logo_summer_sq.png" alt="MyWeather" />
             <div>
               <h3>MyWeather</h3>
-              <p class="card-tagline">Multi-place graphs, warnings &amp; planning</p>
+              <p class="card-tagline">Multi-site graphs, warnings &amp; planning</p>
             </div>
           </div>
           <div class="card-body">
+            <div class="illustration">
+              <img src="illustrations/myweather_dual_sites.png" alt="Dual site custom warnings — visit both or neither" loading="lazy" />
+            </div>
             <div class="shots">
               <img src="screenshots/MyWeather_simple.PNG" alt="MyWeather simple mode" loading="lazy" />
               <img src="screenshots/MyWeather_main1.PNG" alt="MyWeather full information" loading="lazy" />
               <img src="screenshots/MyWeather_main2.PNG" alt="MyWeather full information" loading="lazy" />
             </div>
             <ul>
-              <li><strong>Dual / multi-location</strong> side-by-side</li>
+              <li>Dual / multi-location side-by-side</li>
               <li>Detailed hourly graphs (temp, rain, wind, UV…)</li>
               <li>Custom warning rules you control</li>
+              <li>1-click site choice based on forecast — easy for trades</li>
               <li>Saved pairings &amp; “Me &amp; Them” comparisons</li>
               <li>Transfer settings between devices</li>
             </ul>
@@ -506,16 +513,19 @@
             </div>
           </div>
           <div class="card-body">
+            <div class="illustration">
+              <img src="illustrations/wherego_direction.png" alt="Directional weather — which way is better" loading="lazy" />
+            </div>
             <div class="shots">
               <img src="screenshots/WhereGo_simple.PNG" alt="WhereGo simple mode" loading="lazy" />
               <img src="screenshots/WhereGo_main1.PNG" alt="WhereGo full information" loading="lazy" />
               <img src="screenshots/WhereGo_main2.PNG" alt="WhereGo full information" loading="lazy" />
             </div>
             <ul>
-              <li>Circular view of conditions out to 50+ miles</li>
+              <li>Circular view of conditions up to 10, 25, 50, 100 miles</li>
               <li>Rain, wind, temperature by direction</li>
               <li>Towns, National Trust sites &amp; custom lists</li>
-              <li>Corner forecasts &amp; radar-style summary</li>
+              <li>Directional forecasts &amp; radar-style summary</li>
               <li>Built for “which way should I go?” decisions</li>
             </ul>
             <div class="card-actions">
@@ -540,10 +550,12 @@
               <img src="screenshots/Wanted.PNG" alt="Wanted woodcraft" loading="lazy" />
             </div>
             <ul>
-              <li>Quality woodcraft made by the same person</li>
-              <li>Current shop live while the new site is built</li>
+              <li>Quality woodcraft also made by me using oak, cherry, mahogany and many more</li>
+              <li>Current shop usable — new Cloudflare site coming</li>
               <li>Same practical, careful approach as the apps</li>
-              <li>New Cloudflare site coming</li>
+              <li>Recycled quality hardwood worktops, flooring and more</li>
+              <li>Up to 5,000-year-old local fenland bog oak when available</li>
+              <li>Gift options including send direct</li>
             </ul>
             <div class="card-actions">
               <a class="btn btn-app" href="https://www.herculemolly.co.uk" target="_blank" rel="noopener">Visit the shop</a>
@@ -553,17 +565,15 @@
 
       </div>
 
-      <!-- Home Screen tip -->
       <div class="tip">
         <span style="font-size:1.3rem; line-height:1;">📱</span>
         <div>
-          <strong>Add to Home Screen</strong> for the proper wooden-cat icons and a full-screen feel.<br>
+          <strong>Add to Home Screen</strong> to save settings &amp; wooden-cat icons and a full-screen feel.<br>
           Open any app → use your browser’s Share or menu → “Add to Home Screen”.
         </div>
       </div>
     </section>
 
-    <!-- Together -->
     <section id="together">
       <div class="section-label">How the weather tools fit</div>
       <h2>Different questions, same weather</h2>
@@ -576,24 +586,23 @@
           <div class="together-item">
             <img src="logos/logo_pegs_sq.png" alt="" />
             <h4>WashDry</h4>
-            <p>“When is the best window to hang this load?”</p>
+            <p>“When are the best time windows to hang this load?”</p>
           </div>
           <div class="together-item">
             <img src="logos/logo_summer_sq.png" alt="" />
             <h4>MyWeather</h4>
-            <p>“What does the day look like at home <em>and</em> elsewhere?”</p>
+            <p>“Which site is suitable?”</p>
           </div>
           <div class="together-item">
             <img src="logos/logo_radar_sq.png" alt="" />
             <h4>WhereGo</h4>
-            <p>“Which direction is drier / calmer / better right now?”</p>
+            <p>“Which direction is drier / calmer / better today or tomorrow?”</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer: coffee on the left -->
   <footer>
     <div class="footer-inner">
       <div class="footer-left">
